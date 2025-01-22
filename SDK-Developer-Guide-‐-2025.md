@@ -101,6 +101,8 @@ For version `1.0.0`:
 
 **Important:** If the version number remains unchanged, the release will fail because PyPI rejects duplicate versions. Always verify and increment your version number appropriately.
 
+**Important:** If there are any backend changes in the model, serializer, etc. please come and change it in the SDK as well. If not done, will lead to outage and issues being raised on our issues tab of SDK page.
+
 ## Summary Checklist
 
 * Pre-requisites installed
