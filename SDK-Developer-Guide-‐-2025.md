@@ -12,6 +12,7 @@ pip install packaging==22
 1. Clean Up Existing Build Artifacts
 Before proceeding with the build, ensure all old artifacts are removed to avoid conflicts:
 
+```bash
 rm -rf dist/ build/ *.egg-info
 
 **Why?** Cleaning the `dist`, `build`, and `.egg-info` directories eliminates outdated files that could interfere with the new build process. This ensures your distribution starts from a clean slate.
