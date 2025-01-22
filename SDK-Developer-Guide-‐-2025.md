@@ -1,4 +1,4 @@
-# Building a New Version of the SDK This guide outlines the necessary steps to build and release a new version of your SDK. Follow each step carefully to ensure a smooth and error-free process. 
+# Building a New Version of the SDK - 2025.
 
 ## Pre-requisites 
 
