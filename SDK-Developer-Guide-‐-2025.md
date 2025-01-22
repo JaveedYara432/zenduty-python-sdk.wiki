@@ -84,7 +84,7 @@ When the PR is approved and merged, the release process is triggered automatical
 
 **Why?** Automating the release process minimizes human errors and ensures consistent deployment.
 
-## Versioning Checklist
+## Versioning Checklist in setup.py, Very important.
 
 Use **Semantic Versioning** (MAJOR.MINOR.PATCH format) for version updates:
 
