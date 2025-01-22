@@ -4,8 +4,10 @@
 
 Before starting, install the following tools locally: 
 
+```bash
 pip install --upgrade pip setuptools wheel twine build
 pip install packaging==22
+```
 
 ## Step-by-Step Instructions
 
@@ -14,20 +16,25 @@ Before proceeding with the build, ensure all old artifacts are removed to avoid 
 
 ```bash
 rm -rf dist/ build/ *.egg-info
+```
 
 **Why?** Cleaning the `dist`, `build`, and `.egg-info` directories eliminates outdated files that could interfere with the new build process. This ensures your distribution starts from a clean slate.
 
 2. Build the Distribution File
 Generate the source distribution and wheel package:
 
+```bash
 python setup.py sdist bdist_wheel
+```
 
 **Why?** This command creates the required distribution formats for your SDK, ensuring compatibility with PyPI.
 
 3. Validate the Distribution
 Run a `twine` check to verify the distribution files:
 
+```bash
 twine check dist/*
+```
 
 **Expected Outcome:** The check should pass without errors. If issues are detected, resolve them before continuing.
 
@@ -40,18 +47,24 @@ Before uploading to PyPI, test your package on the TestPyPI domain:
 
 Upload the package to TestPyPI for testing:
 
+```bash
 twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+```
 
 Install the uploaded package from TestPyPI to confirm functionality:
 
+```bash
 pip install --index-url https://test.pypi.org/simple/ <package-name>
+```
 
 **Why?** Testing on TestPyPI allows you to identify and fix any issues in a sandbox environment before publishing to the official PyPI repository.
 
 5. Run Tests
 Navigate to your test folder and execute all test cases:
 
+```bash
 pytest tests/
+```
 
 **Key Notes:**
 * Tests should be **independent** of each other
@@ -80,9 +93,11 @@ Use **Semantic Versioning** (MAJOR.MINOR.PATCH format) for version updates:
 3. **PATCH**: Increment for backward-compatible bug fixes
 
 Example:
+```
 For version `1.0.0`:
 * `1`: First stable, production-ready release
 * `0.0`: No minor or patch updates yet
+```
 
 **Important:** If the version number remains unchanged, the release will fail because PyPI rejects duplicate versions. Always verify and increment your version number appropriately.
 
